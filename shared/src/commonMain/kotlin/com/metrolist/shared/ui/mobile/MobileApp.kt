@@ -136,6 +136,7 @@ import com.metrolist.shared.generated.resources.continue_playback_title
 import com.metrolist.shared.generated.resources.device_language
 import com.metrolist.shared.generated.resources.devtools_title
 import com.metrolist.shared.generated.resources.downloaded
+import com.metrolist.shared.generated.resources.downloads
 import com.metrolist.shared.generated.resources.error
 import com.metrolist.shared.generated.resources.error_occurred
 import com.metrolist.shared.generated.resources.error_unknown
