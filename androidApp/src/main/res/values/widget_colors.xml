@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- VYRO light palette for widgets on Android versions without Material You. -->
+    <color name="widget_surface">#F7F6FC</color>
+    <color name="widget_surface_highest">#E3E0EB</color>
+    <color name="widget_on_surface">#211F2B</color>
+    <color name="widget_on_surface_variant">#5E5A68</color>
+    <color name="widget_primary">#6F5BFF</color>
+    <color name="widget_on_primary">#FFFFFF</color>
+    <color name="widget_primary_container">#E9E4FF</color>
+    <color name="widget_on_primary_container">#2A1B74</color>
+    <color name="widget_secondary_container">#EAE6F5</color>
+    <color name="widget_on_secondary_container">#282433</color>
+    <color name="widget_tertiary">#7457A8</color>
+    <color name="widget_on_tertiary">#FFFFFF</color>
+    <color name="widget_tertiary_container">#F0DFFF</color>
+    <color name="widget_on_tertiary_container">#2A1647</color>
+</resources>

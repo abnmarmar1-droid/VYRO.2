@@ -1,0 +1,76 @@
+name: Build APK (debug)
+
+# Simple one-click build: Actions tab -> "Build APK (debug)" -> Run workflow.
+# No secrets are needed. The APK appears under "Artifacts" when the run finishes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # The project needs two external sources that a plain ZIP upload does not contain.
+      - name: Fetch metroproto and libopus
+        run: |
+          set -euo pipefail
+          rm -rf metroproto opusDecoder/src/main/jni/libopus
+          git clone --depth 1 https://github.com/MetrolistGroup/metroproto.git metroproto
+          rm -rf metroproto/.git
+          git clone https://github.com/xiph/opus.git opusDecoder/src/main/jni/libopus
+          git -C opusDecoder/src/main/jni/libopus checkout a8b2545eec71e0f53ecead2d583e7b6baa42684d
+          rm -rf opusDecoder/src/main/jni/libopus/.git
+          ls metroproto | head
+          ls opusDecoder/src/main/jni/libopus | head
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          check-latest: true
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build debug APK
+        run: |
+          ./gradlew :androidApp:assembleDebug --no-daemon --stacktrace \
+            "-Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VYRO-debug-apk
+          path: androidApp/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload build reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-reports
+          path: |
+            **/build/reports/**
+          if-no-files-found: ignore
+          retention-days: 7

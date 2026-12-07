@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep widget surfaces aligned with VYRO; retain Android wallpaper accents for controls. -->
+    <color name="widget_surface">#F7F6FC</color>
+    <color name="widget_surface_highest">#E3E0EB</color>
+    <color name="widget_on_surface">#211F2B</color>
+    <color name="widget_on_surface_variant">#5E5A68</color>
+    <color name="widget_primary">@android:color/system_accent1_600</color>
+    <color name="widget_on_primary">@android:color/system_accent1_0</color>
+    <color name="widget_primary_container">@android:color/system_accent1_100</color>
+    <color name="widget_on_primary_container">@android:color/system_accent1_900</color>
+    <color name="widget_secondary_container">@android:color/system_accent2_100</color>
+    <color name="widget_on_secondary_container">@android:color/system_accent2_900</color>
+    <color name="widget_tertiary">@android:color/system_accent3_600</color>
+    <color name="widget_on_tertiary">@android:color/system_accent3_0</color>
+    <color name="widget_tertiary_container">@android:color/system_accent3_100</color>
+    <color name="widget_on_tertiary_container">@android:color/system_accent3_900</color>
+</resources>

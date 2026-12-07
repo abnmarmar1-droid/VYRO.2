@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- VYRO Android surface tokens. Light and dark are explicit so in-app theme selection is respected. -->
+    <color name="vyro_light_background">#F7F6FC</color>
+    <color name="vyro_light_on_background">#211F2B</color>
+    <color name="vyro_light_surface">#FCFBFF</color>
+    <color name="vyro_light_on_surface">#211F2B</color>
+    <color name="vyro_light_surface_dim">#E8E6EF</color>
+    <color name="vyro_light_surface_bright">#FFFFFFFF</color>
+    <color name="vyro_light_surface_container_lowest">#FFFFFFFF</color>
+    <color name="vyro_light_surface_container_low">#F6F4FA</color>
+    <color name="vyro_light_surface_container">#F0EEF6</color>
+    <color name="vyro_light_surface_container_high">#EAE8F1</color>
+    <color name="vyro_light_surface_container_highest">#E3E0EB</color>
+    <color name="vyro_light_surface_variant">#EAE8F2</color>
+    <color name="vyro_light_on_surface_variant">#5E5A68</color>
+    <color name="vyro_light_outline">#777381</color>
+    <color name="vyro_light_outline_variant">#C7C3D0</color>
+
+    <color name="vyro_dark_background">#100F16</color>
+    <color name="vyro_dark_on_background">#F1EEF8</color>
+    <color name="vyro_dark_surface">#15141D</color>
+    <color name="vyro_dark_on_surface">#F1EEF8</color>
+    <color name="vyro_dark_surface_dim">#100F16</color>
+    <color name="vyro_dark_surface_bright">#3A3845</color>
+    <color name="vyro_dark_surface_container_lowest">#0C0B12</color>
+    <color name="vyro_dark_surface_container_low">#1A1922</color>
+    <color name="vyro_dark_surface_container">#211F2A</color>
+    <color name="vyro_dark_surface_container_high">#2C2A36</color>
+    <color name="vyro_dark_surface_container_highest">#363440</color>
+    <color name="vyro_dark_surface_variant">#2B2935</color>
+    <color name="vyro_dark_on_surface_variant">#C4BFCE</color>
+    <color name="vyro_dark_outline">#928E9D</color>
+    <color name="vyro_dark_outline_variant">#494653</color>
+</resources>
