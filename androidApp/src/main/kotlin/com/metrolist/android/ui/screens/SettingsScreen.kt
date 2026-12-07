@@ -334,7 +334,6 @@ fun SettingsScreen(
 
     val availablePages =
         buildSet {
-            add(SettingsPageId.FONTS)
             add(SettingsPageId.PLAYER_STYLE)
             add(SettingsPageId.PLAYER_ARTWORK)
             add(SettingsPageId.MINI_PLAYER_STYLE)
@@ -347,7 +346,6 @@ fun SettingsScreen(
             add(SettingsPageId.BLOCKED_SONGS)
             add(SettingsPageId.STORAGE)
             add(SettingsPageId.BACKUP_RESTORE)
-            add(SettingsPageId.ABOUT)
             add(SettingsPageId.SUPPORTED_LINKS)
             if (SharedPreferences.shared.devtoolsUnlocked) {
                 add(SettingsPageId.DEVTOOLS)
@@ -431,7 +429,6 @@ fun SettingsScreen(
                             SettingsHostChoice.CONTENT_COUNTRY to contentCountryChoices,
                             SettingsHostChoice.APP_LANGUAGE to contentLanguageChoices,
                             SettingsHostChoice.LYRICS_TARGET_LANGUAGE to lyricsTargetLanguageChoices,
-                            SettingsHostChoice.APP_ICON to appIconChoices,
                         ),
                     onAppIconClick = { showAppIconDialog = true },
                     onHostChoiceSelected = { choice, selected ->

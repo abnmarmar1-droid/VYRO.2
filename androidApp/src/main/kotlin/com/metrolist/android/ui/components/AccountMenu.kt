@@ -47,6 +47,7 @@ fun AccountMenu(
         onSwitchChannel = onNavigateToSwitchChannel,
         onNavigateToStatistics = onNavigateToStatistics,
         onNavigateToIntegrations = onNavigateToIntegrations,
+        showIntegrations = false,
         onNavigateToSettings = onNavigateToSettings,
         onLogout = { onSuccess ->
             logoutAfterClose = true
