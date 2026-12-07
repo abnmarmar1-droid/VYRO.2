@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:drawable="@drawable/app_icon_aurum_light_foreground"
-    android:inset="18%" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.15"
+        android:scaleY="0.15"
+        android:translateX="15.52"
+        android:translateY="14.33">
+        <path android:pathData="M125,131H192L257,296L322,131H385L296,368Q289,388 268,388H242Q224,388 217,368Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="125" android:startY="131" android:endX="300" android:endY="390">
+                    <item android:offset="0" android:color="#FF72DDFF"/>
+                    <item android:offset="1" android:color="#FFA598FF"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M325,321L388,385"
+            android:strokeColor="#FFEBE7EE"
+            android:strokeWidth="26"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

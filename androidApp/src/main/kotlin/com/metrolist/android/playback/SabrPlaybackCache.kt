@@ -1,5 +1,6 @@
 package com.metrolist.android.playback
 
+import com.metrolist.android.utils.AndroidCacheLimits
 import android.os.SystemClock
 import com.metrolist.shared.playback.SeekableMediaSource
 import com.metrolist.shared.playback.ffmpeg.SabrInputStream
@@ -9,7 +10,7 @@ import com.metrolist.shared.youtube.playback.PlaybackResource
 class SabrPlaybackCache internal constructor(
     private val nowMs: () -> Long = SystemClock::elapsedRealtime,
     private val budgetBytes: () -> Long = {
-        val configured = Settings.shared.maxSongCacheSize.toLong() * 1024L * 1024L
+        val configured = AndroidCacheLimits.SONG_MB.toLong() * 1024L * 1024L
         if (configured < 0L) MAX_CAPTURE_BYTES else minOf(configured, MAX_CAPTURE_BYTES)
     },
 ) {

@@ -1,5 +1,6 @@
 package com.metrolist.android.ui.player
 
+import com.metrolist.android.utils.AndroidCacheLimits
 import android.content.Context
 import android.net.Uri
 import androidx.media3.database.DatabaseProvider
@@ -273,7 +274,7 @@ class CanvasCache(
             (
                 instance ?: run {
                     val database = StandaloneDatabaseProvider(context.applicationContext)
-                    val created = CanvasCache(File(context.filesDir, "canvas_cache"), database, Settings.shared.animatedArtworkCacheSize)
+                    val created = CanvasCache(File(context.filesDir, "canvas_cache"), database, AndroidCacheLimits.ANIMATED_MB)
                     try {
                         created.migrateAnimatedCovers(File(context.filesDir, "animated_cover_video_cache"), database)
                         created.also { instance = it }
@@ -283,7 +284,7 @@ class CanvasCache(
                         throw e
                     }
                 }
-            ).also { it.setLimit(Settings.shared.animatedArtworkCacheSize) }
+            ).also { it.setLimit(AndroidCacheLimits.ANIMATED_MB) }
 
         fun key(
             songId: String,

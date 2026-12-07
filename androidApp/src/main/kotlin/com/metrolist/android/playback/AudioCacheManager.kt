@@ -5,6 +5,7 @@
 
 package com.metrolist.android.playback
 
+import com.metrolist.android.utils.AndroidCacheLimits
 import android.annotation.SuppressLint
 import android.content.ContentValues
 import android.content.Context
@@ -387,10 +388,10 @@ class AudioCacheManager(
 
     suspend fun prefetchPlayback(resource: PlaybackResource) {
         try {
-            if (Settings.shared.maxSongCacheSize == 0) return
+            if (AndroidCacheLimits.SONG_MB == 0) return
             val cacheResource = cacheableAudioResource(resource)?.takeIf { it.isDirectFile } ?: return
             if (isCached(cacheResource.musicVideoId ?: cacheResource.videoId)) return
-            val configured = Settings.shared.maxSongCacheSize.toLong() * 1024L * 1024L
+            val configured = AndroidCacheLimits.SONG_MB.toLong() * 1024L * 1024L
             val budget = if (configured < 0L) MAX_AUDIO_BYTES else minOf(MAX_AUDIO_BYTES, configured)
             val incoming = cacheResource.contentLengthBytes ?: return
             if (incoming > budget) return
@@ -409,7 +410,7 @@ class AudioCacheManager(
         playbackInstanceId: Long = 0L,
         isCurrentSong: Boolean = false,
     ) = withContext(Dispatchers.IO) {
-        if (Settings.shared.maxSongCacheSize == 0) return@withContext
+        if (AndroidCacheLimits.SONG_MB == 0) return@withContext
         val generation = cacheGeneration.get()
         val sabrGeneration = sabrPlaybackCache.generation
         val sabrCandidate = sabrPlaybackCache.candidate(song.id)
@@ -444,7 +445,7 @@ class AudioCacheManager(
         }
 
         try {
-            val configured = Settings.shared.maxSongCacheSize.toLong() * 1024L * 1024L
+            val configured = AndroidCacheLimits.SONG_MB.toLong() * 1024L * 1024L
             val budget = if (configured < 0L) MAX_AUDIO_BYTES else minOf(MAX_AUDIO_BYTES, configured)
             val incoming = sabrCapture?.size ?: cacheResource.contentLengthBytes
             if (incoming != null) {
@@ -454,7 +455,7 @@ class AudioCacheManager(
             val captureComplete = DirectPlaybackCache.awaitCompletion(cacheResource)
             if (cacheResource.isDirectFile && cacheResource.contentLengthBytes != null && !captureComplete) return@withContext
             currentCoroutineContext().ensureActive()
-            if (Settings.shared.maxSongCacheSize == 0) return@withContext
+            if (AndroidCacheLimits.SONG_MB == 0) return@withContext
             storeAudioFile(
                 targetSong,
                 cacheResource,
@@ -1126,7 +1127,7 @@ class AudioCacheManager(
             scanIfShared(storedPath, storedMimeType, kind, song)
             if (kind == KIND_DOWNLOAD) {
                 downloadedArtwork.retain(song.thumbnail)
-            } else if (Settings.shared.maxImageCacheSize > 0) {
+            } else if (AndroidCacheLimits.IMAGE_MB > 0) {
                 song.thumbnail?.let { url ->
                     context.imageLoader.execute(
                         ImageRequest
@@ -1456,7 +1457,7 @@ class AudioCacheManager(
     // reaches the cache. Disabling the cache stops both, like clearing it does.
     suspend fun enforceCacheLimit() =
         withContext(Dispatchers.IO) {
-            val limit = Settings.shared.maxSongCacheSize
+            val limit = AndroidCacheLimits.SONG_MB
             sabrPlaybackCache.clear()
             if (limit == 0) {
                 cacheGeneration.incrementAndGet()
@@ -1475,7 +1476,7 @@ class AudioCacheManager(
         storageLocked: Boolean = false,
     ) {
         var currentSize = database.dao().cachedAudioSize(KIND_CACHE)
-        val configuredBytes = Settings.shared.maxSongCacheSize * 1024L * 1024L
+        val configuredBytes = AndroidCacheLimits.SONG_MB * 1024L * 1024L
         check(configuredBytes < 0L || reservedBytes <= configuredBytes) { "Audio exceeds cache budget" }
         val maxBytes =
             audioCacheBudget(

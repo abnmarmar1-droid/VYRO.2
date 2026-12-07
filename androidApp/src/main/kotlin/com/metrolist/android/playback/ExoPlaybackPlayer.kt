@@ -1,5 +1,6 @@
 package com.metrolist.android.playback
 
+import com.metrolist.android.utils.AndroidCacheLimits
 import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
@@ -4005,11 +4006,11 @@ private fun buildDirectDataSourceFactory(
                 chunkSize = directMediaChunkSize(resource, video),
                 targetRequestDurationMs = if (video) null else 2_000L,
                 cacheCapture =
-                    if (!video && Settings.shared.maxSongCacheSize != 0) {
+                    if (!video && AndroidCacheLimits.SONG_MB != 0) {
                         DirectPlaybackCache.begin(
                             resource,
                             playbackCaptureDirectory(context),
-                            playbackCaptureBudgetBytes(Settings.shared.maxSongCacheSize),
+                            playbackCaptureBudgetBytes(AndroidCacheLimits.SONG_MB),
                         )
                     } else {
                         null

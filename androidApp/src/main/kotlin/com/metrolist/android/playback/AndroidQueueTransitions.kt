@@ -1,5 +1,6 @@
 package com.metrolist.android.playback
 
+import com.metrolist.android.utils.AndroidCacheLimits
 import android.os.SystemClock
 import androidx.compose.runtime.snapshotFlow
 import androidx.media3.common.Player
@@ -191,7 +192,7 @@ internal class AndroidQueueTransitions(
         }
 
         scope.launch {
-            snapshotFlow { Settings.shared.maxSongCacheSize }
+            snapshotFlow { AndroidCacheLimits.SONG_MB }
                 .distinctUntilChanged()
                 .collect { cacheSize ->
                     // Captures that fit the new limit stay, so the song that plays still fills and reaches the cache.
@@ -536,7 +537,7 @@ internal class AndroidQueueTransitions(
             deferredSabrCacheSongs.clear()
             cacheRetryPolicy.reset()
         }
-        if (Settings.shared.maxSongCacheSize == 0) {
+        if (AndroidCacheLimits.SONG_MB == 0) {
             deferredSabrCacheSongs.clear()
             cancelSongCache()
             return

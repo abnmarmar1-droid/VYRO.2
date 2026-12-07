@@ -1,5 +1,6 @@
 package com.metrolist.android.playback
 
+import com.metrolist.android.utils.AndroidCacheLimits
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentCallbacks2
@@ -153,7 +154,7 @@ class AndroidPlayerPlatformServices(
             } else {
                 cacheKey
             }
-        if (!preload || Settings.shared.animatedArtworkCacheSize == 0) {
+        if (!preload || AndroidCacheLimits.ANIMATED_MB == 0) {
             return canvas.copy(cacheKey = streamingKey)
         }
         val resource = canvas.resource

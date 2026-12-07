@@ -256,6 +256,9 @@ import kotlin.reflect.KProperty0
 import kotlin.uuid.Uuid
 import com.russhwolf.settings.Settings as KmpSettings
 
+private const val UNLIMITED_SONG_CACHE_MB = -1
+private const val UNLIMITED_CACHE_MB = 1_000_000
+
 class Settings(
     private val settings: KmpSettings,
 ) {
@@ -652,9 +655,15 @@ class Settings(
     var showCachedPlaylist by preference(true)
 
     var songCacheEnabled by preference(false)
-    var maxSongCacheSize by preference(1024)
+    // Cache limits are no longer user-configurable: the app takes whatever space it needs.
+    // -1 = unlimited song cache (still bounded by free device space); the others use a very large ceiling.
+    var maxSongCacheSize: Int
+        get() = UNLIMITED_SONG_CACHE_MB
+        set(@Suppress("UNUSED_PARAMETER") value) = Unit
     var cacheWholeSongWhilePlaying by preference(CacheWholeSongWhilePlayingKey, false)
-    var maxImageCacheSize by preference(512)
+    var maxImageCacheSize: Int
+        get() = UNLIMITED_CACHE_MB
+        set(@Suppress("UNUSED_PARAMETER") value) = Unit
     var audioCacheLocation by preference("INTERNAL")
     var downloadLocation by preference("INTERNAL")
     var customDownloadPath by preference("")
@@ -794,7 +803,9 @@ class Settings(
     var appleMusicArtistVideoResolution by preference(AppleMusicArtistVideoResolutionKey, AnimatedCoverResolution.MEDIUM_720)
     var animatedCoverCacheJson by preference(AnimatedCoverCacheJsonKey, "{}")
     var appleMusicArtistCacheJson by preference(AppleMusicArtistCacheJsonKey, "{}")
-    var animatedArtworkCacheSize by preference(AnimatedArtworkCacheSizeKey, 2048)
+    var animatedArtworkCacheSize: Int
+        get() = UNLIMITED_CACHE_MB
+        set(@Suppress("UNUSED_PARAMETER") value) = Unit
 
     var musicVideoCacheJson by preference(MusicVideoCacheJsonKey, "{}")
     var musicVideoPlaybackEnabled by preference(MusicVideoPlaybackEnabledKey, true)

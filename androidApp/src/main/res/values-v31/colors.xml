@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Original icon follows the wallpaper's primary container, like the About screen logo. -->
-    <color name="ic_launcher_background">@color/widget_primary_container</color>
+    <!-- Fixed dark navy background for the V launcher icon. -->
+    <color name="ic_launcher_background">#FF181C33</color>
     <color name="ic_launcher_glyph">@color/widget_on_primary_container</color>
 </resources>
